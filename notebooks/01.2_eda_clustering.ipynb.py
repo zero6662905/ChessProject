@@ -259,18 +259,6 @@ plt.grid(alpha=0.3)
 plt.tight_layout()
 plt.show()
 
-for cluster in sorted(
-    opening_stats["opening_style_cluster"].unique()
-):
-
-    cluster_data = opening_stats[
-        opening_stats["opening_style_cluster"] == cluster
-    ]
-
-    cluster_name = cluster_profiles.loc[
-        cluster, "cluster_name"
-    ]
-
 print("\n========== ПАСПОРТИ ДЕБЮТІВ ==========")
 print(opening_stats.round(2).to_string(index=False))
 print("\n========== ПРОФІЛІ КЛАСТЕРІВ ==========")

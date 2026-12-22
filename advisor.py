@@ -1,6 +1,5 @@
 from src.recommender import ChessRecommender
 
-recommender = ChessRecommender()
 
 def read_number(message, minimum=0):
     while True:

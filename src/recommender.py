@@ -272,6 +272,16 @@ class ChessRecommender:
                 "Перевір наявність даних у кластерах Етапу 4."
             )
 
+        for min_games in (10, 5):
+            filtered = stats[stats["games_count"] >= min_games]
+            if len(filtered) >= top_n:
+                stats = filtered
+                break
+        else:
+            filtered = stats[stats["games_count"] >= 10]
+            if not filtered.empty:
+                stats = filtered
+
         stats = stats.sort_values(
             by=["win_rate", "games_count"],
             ascending=[False, False]
@@ -354,9 +364,9 @@ class ChessRecommender:
             "rating_diff": rating_diff,
             "base_time": base_time,
             "increment": increment,
-            "first_move": opening_features["first_move"],
-            "opening_cluster": opening_features["opening_cluster"],
-            "rated": True
+            "first_move": str(opening_features["first_move"]),
+            "opening_cluster": str(int(opening_features["opening_cluster"])),
+            "rated": str(True)
         }])
 
         # Беремо саме ті колонки, на яких навчався Pipeline.
