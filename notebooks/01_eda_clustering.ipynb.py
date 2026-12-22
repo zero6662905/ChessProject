@@ -2,7 +2,7 @@ import pandas as pd
 
 df = pd.read_csv("../data/games.csv")
 
-df = df.drop_duplicates()
+df = df.drop_duplicates(subset=["id"])
 
 numeric_columns = [
     "turns",
